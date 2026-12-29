@@ -6,10 +6,12 @@
   top: 45%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: max-content;
-  max-width: 90vw;
 
   .modal-content {
+    // one width for every message, scaling with the font size
+    width: 12.5em;
+    max-width: 90vw;
+    text-align: center;
     background-color: $modalBackgroundColor;
     margin: 0 auto;
     padding: 20px;
