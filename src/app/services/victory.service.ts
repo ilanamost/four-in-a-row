@@ -83,6 +83,17 @@ export class VictoryService {
     return false;
   }
 
+  isWinnerInDiagonal(diagonal, cells) {
+    for (let start = 0; start + SEGMENTS_LENGTH <= diagonal.length; start++) {
+      const segments = diagonal.slice(start, start + SEGMENTS_LENGTH);
+
+      if (this.isWinnerInSegments(segments, cells)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   checkHorizontalSegments(row, minCol, maxCol, cells) {
     for (let column = minCol; column + 3 <= maxCol; column++) {
       const segments = this.getSegments("horizontal", row, column);
@@ -124,12 +135,7 @@ export class VictoryService {
       maxCol
     );
 
-    const isWinner = this.isWinnerInSegments(segments, cells);
-    if (isWinner) {
-      return true;
-    }
-
-    return false;
+    return this.isWinnerInDiagonal(segments, cells);
   }
 
   checkRightDiagSegments(
@@ -150,11 +156,7 @@ export class VictoryService {
       maxCol
     );
 
-    const isWinner = this.isWinnerInSegments(segments, cells);
-    if (isWinner) {
-      return true;
-    }
-    return false;
+    return this.isWinnerInDiagonal(segments, cells);
   }
 
   getLeftDiagSegments(
@@ -178,10 +180,6 @@ export class VictoryService {
       row++, col++
     ) {
       segments.push([row, col]);
-    }
-
-    while (segments.length > SEGMENTS_LENGTH) {
-      segments.shift();
     }
 
     return segments;
@@ -208,10 +206,6 @@ export class VictoryService {
       row--, col++
     ) {
       segments.push([row, col]);
-    }
-
-    while (segments.length > SEGMENTS_LENGTH) {
-      segments.pop();
     }
     return segments;
   }
