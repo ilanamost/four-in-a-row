@@ -2,21 +2,23 @@
   <h1 class="title"> {{ title }} </h1>
 
   <div class="container flex justify-end align-center flex-column-reverse">
-    <app-modal [winner]="winner" 
-    (modalAction)="onModalAction($event)" 
-    *ngIf="isModalOpen">
-    </app-modal>
+    @if (isModalOpen()) {
+      <app-modal [winner]="winner()"
+        (playAgain)="onPlayAgain()"
+        (cancelled)="onCancel()">
+      </app-modal>
+    }
 
-    <app-table [cells]="cells" 
-    [isGameOver]="isGameOver"
-    (tableAction)="onTableAction($event)">
+    <app-table [board]="board()"
+      [possibleMoves]="possibleMoves()"
+      [winningCells]="winningCells()"
+      [isGameOver]="isGameOver()"
+      (cellClick)="onCellClick($event)">
     </app-table>
 
-    <app-score-table 
-    [playerOneScore]="playerOneScore" 
-    [playerTwoScore]="playerTwoScore"> 
-   </app-score-table> 
+    <app-score-table
+      [playerOneScore]="players()[0].score"
+      [playerTwoScore]="players()[1].score">
+    </app-score-table>
   </div>
-
-  <router-outlet></router-outlet>
 </section>

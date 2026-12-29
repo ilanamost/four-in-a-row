@@ -1,13 +1,11 @@
+import { PlayerColor } from './player.model'
 
-export class Cell {
-    public row: number;
-    public column: number;
-    public color: string;
+export type CellColor = PlayerColor | ''
 
-
-    constructor(row: number, column: number, color: string) {
-        this.row = row;
-        this.column = column;
-        this.color = color;
-    }
+export interface Cell {
+  row: number
+  column: number
+  color: CellColor
 }
+
+export type Board = Cell[][]

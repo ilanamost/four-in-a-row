@@ -1,4 +1,4 @@
-@import '../../../styles/shared';
+@use '../../../styles/shared' as *;
 
 .modal-container {
   position: fixed;
@@ -29,6 +29,7 @@
     padding: 20px;
     border: 1px solid $modalBorderColor;
     font-size: calc(16px + 1vw);
+    border-radius: 0.3rem;
 
     .content-container {
       .title {
@@ -37,7 +38,15 @@
     }
 
     .buttons-container {
+      .btn {
+        --bs-btn-border-radius: 0.25rem;
+      }
+
       .btn-success {
+        --bs-btn-bg: #28a745;
+        --bs-btn-border-color: #28a745;
+        --bs-btn-hover-bg: #218838;
+        --bs-btn-hover-border-color: #1e7e34;
         margin-right: 30px;
       }
     }

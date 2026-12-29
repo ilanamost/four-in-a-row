@@ -1,31 +1,21 @@
 # four-in-a-row
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.1.1 and now runs on Angular 8.2.
+A two-player Four in a Row game built with Angular 22.
 
 ## Requirements
 
-Node 17 or newer. Use the npm scripts below rather than a global `ng`: they pass the `--openssl-legacy-provider` flag that Angular 8 needs on current Node versions. `npm install` also applies the patches in `patches/`, which remove a deprecation warning from two old build tools.
+Node 22.22.3+, 24.15+ or 26.
 
-## Development server
+## Commands
 
-Run `npm start` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+| Command | What it does |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npm start` | Run the dev server at `http://localhost:4200/` |
+| `npm run build` | Production build into `dist/four-in-a-row/browser` |
+| `npm test` | Run the unit tests (Vitest) |
+| `npm run lint` | Run ESLint |
 
-## Code scaffolding
+## Deployment
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `npm run build` to build the project. The build artifacts will be stored in the `dist/` directory. Use `npm run build -- --prod` for a production build.
-
-## Running unit tests
-
-Run `npm test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `npm run e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+Pushing to `master` builds the app and publishes it to GitHub Pages with [the deploy workflow](.github/workflows/deploy.yml). In the repository settings, Pages > Source must be set to "GitHub Actions".

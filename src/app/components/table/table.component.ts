@@ -1,91 +1,44 @@
-import { GameService } from "./../../services/game.service";
-import {
-  Component,
-  OnInit,
-  Input,
-  Output,
-  EventEmitter,
-  ViewChild,
-  ElementRef,
-  NgZone,
-  Renderer2,
-  ViewChildren,
-  QueryList
-} from "@angular/core";
-import { Cell } from "../../models/cell.model";
-import { Player } from "../../models/player.model";
-import { VictoryService } from '../../services/victory.service';
+import { Component, computed, input, output, Signal } from '@angular/core'
+import { Board } from '../../models/cell.model'
+import { Position } from '../../models/move.model'
+
+const toKey = ({ row, column }: Position): string => `${row},${column}`
 
 @Component({
-  selector: "app-table",
-  templateUrl: "./table.component.html",
-  styleUrls: ["./table.component.scss"]
+  selector: 'app-table',
+  templateUrl: './table.component.html',
+  styleUrl: './table.component.scss'
 })
-export class TableComponent implements OnInit {
-  @Input() cells: Cell[][];
-  @Input() isGameOver: boolean;
-  @Output() tableAction: EventEmitter<any> = new EventEmitter<any>();
-  @ViewChildren("checker") checkersRef: QueryList<ElementRef>;
-  elementsArr: Array<ElementRef<any>>;
+export class TableComponent {
+  readonly board = input.required<Board>()
+  readonly possibleMoves = input.required<Position[]>()
+  readonly winningCells = input.required<Position[]>()
+  readonly isGameOver = input.required<boolean>()
+  readonly cellClick = output<Position>()
 
-  constructor(private gameService: GameService, 
-              private victoryService: VictoryService) {}
+  private readonly possibleKeys: Signal<Set<string>> = computed(
+    (): Set<string> => new Set(this.possibleMoves().map(toKey))
+  )
 
-  ngOnInit() {
-    this.gameService.checkerDroped.subscribe(checker => {
-      this.elementsArr = this.checkersRef.toArray();
-      this.dropChecker(this.elementsArr, checker); 
-    });
+  private readonly winningKeys: Signal<Set<string>> = computed(
+    (): Set<string> => new Set(this.winningCells().map(toKey))
+  )
 
-    this.victoryService.playerWon.subscribe((segments) => {
-      this.changeAllCheckersOpacity(this.elementsArr);
-      this.changeWinningCheckersOpacity(segments, this.elementsArr);
-    });
+  isHighlighted(position: Position): boolean {
+    return !this.isGameOver() && this.possibleKeys().has(toKey(position))
   }
 
-  makeMove(i, j) {
-    this.tableAction.emit({ title: "makeMove", i, j });
+  // after a win everything but the winning checkers is faded
+  isFaded(position: Position): boolean {
+    return this.winningKeys().size > 0 && !this.winningKeys().has(toKey(position))
   }
 
-  getHighlight(row, column) {
-    return (
-      this.gameService.possibleMoves.filter(
-        move => move.row === row && move.column === column
-      ).length > 0
-    );
+  // start position of the drop animation, relative to the checker height
+  getDropOffset(row: number): string {
+    return `${-100 * (row + 1.5)}%`
   }
 
-  findElByCoords(elementsArr, row, column) {
-    return elementsArr.find(function(element) {
-      return (
-        +element.nativeElement.id.split(",")[0] === row &&
-        +element.nativeElement.id.split(",")[1] === column
-      );
-    });
-  }
-
-  dropChecker(elementsArr, checker) {
-    const element = this.findElByCoords(elementsArr, checker.row, checker.column); 
-    element.nativeElement.classList.add("fall");
-    element.nativeElement.style = `--t: ${this.calcDropYPosition(checker.row)}%`;
-  }
-
-  calcDropYPosition(checkerRow) {
-    const checkerSizePercentage = 100;
-    const rowModifier = 1.5;
-    return -checkerSizePercentage*(checkerRow + rowModifier);
-  }
-
-  changeAllCheckersOpacity(elementsArr) {
-    elementsArr.forEach(element => {
-      element.nativeElement.style.opacity = 0.4;
-    });
-  }
-
-  changeWinningCheckersOpacity(segments, elementsArr) {
-    segments.forEach((segment) => {
-      const winingEl = this.findElByCoords(elementsArr, segment[0], segment[1]);
-      winingEl.nativeElement.style.opacity = 1;
-    });
+  onCellClick({ row, column }: Position): void {
+    this.cellClick.emit({ row, column })
   }
 }

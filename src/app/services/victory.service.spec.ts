@@ -1,69 +1,72 @@
 import { VictoryService } from './victory.service'
-import { Board } from '../models/board.model'
-import { Cell } from '../models/cell.model'
+import { Board, Cell } from '../models/cell.model'
+import { Position } from '../models/move.model'
 
 const ROWS = 6
-const COLS = 7
+const COLUMNS = 7
 
-function createBoard(redCells: number[][]) {
-  const cells = Array.from({ length: ROWS }, (_, row) =>
-    Array.from({ length: COLS }, (__, column) => new Cell(row, column, ''))
+function createBoard(redCells: Position[]): Board {
+  const board: Board = Array.from({ length: ROWS }, (_: unknown, row: number): Cell[] =>
+    Array.from({ length: COLUMNS }, (__: unknown, column: number): Cell => ({ row, column, color: '' }))
   )
-  redCells.forEach(([row, column]) => cells[row][column].color = 'red')
-  return new Board(cells, ROWS, COLS)
+  redCells.forEach(({ row, column }: Position): void => {
+    board[row][column].color = 'red'
+  })
+  return board
 }
 
 // every line of four cells on the board that goes in the given direction
-function getLines(rowStep: number, colStep: number) {
-  const lines: number[][][] = []
+function getLines(rowStep: number, columnStep: number): Position[][] {
+  const lines: Position[][] = []
+
   for (let row = 0; row < ROWS; row++) {
-    for (let column = 0; column < COLS; column++) {
-      const line = [0, 1, 2, 3].map(i => [row + i * rowStep, column + i * colStep])
-      if (line.every(([r, c]) => r >= 0 && r < ROWS && c >= 0 && c < COLS)) lines.push(line)
+    for (let column = 0; column < COLUMNS; column++) {
+      const line = [0, 1, 2, 3].map((i: number): Position => ({ row: row + i * rowStep, column: column + i * columnStep }))
+      const isOnBoard = line.every(
+        (cell: Position): boolean => cell.row >= 0 && cell.row < ROWS && cell.column >= 0 && cell.column < COLUMNS
+      )
+      if (isOnBoard) lines.push(line)
     }
   }
+
   return lines
 }
 
-describe('VictoryService', () => {
+describe('VictoryService', (): void => {
+  const service = new VictoryService()
+
   const directions = [
-    { name: 'horizontal', rowStep: 0, colStep: 1 },
-    { name: 'vertical', rowStep: 1, colStep: 0 },
-    { name: 'down-right diagonal', rowStep: 1, colStep: 1 },
-    { name: 'up-right diagonal', rowStep: -1, colStep: 1 }
+    { name: 'horizontal', rowStep: 0, columnStep: 1 },
+    { name: 'vertical', rowStep: 1, columnStep: 0 },
+    { name: 'down-right diagonal', rowStep: 1, columnStep: 1 },
+    { name: 'up-right diagonal', rowStep: -1, columnStep: 1 }
   ]
 
-  directions.forEach(({ name, rowStep, colStep }) => {
-    it(`detects every ${name} win, whichever piece is placed last`, () => {
-      const missed: string[] = []
+  directions.forEach(({ name, rowStep, columnStep }: (typeof directions)[number]): void => {
+    it(`detects every ${name} win, whichever piece is placed last`, (): void => {
+      getLines(rowStep, columnStep).forEach((line: Position[]): void => {
+        line.forEach((lastMove: Position): void => {
+          const winningCells = service.findWinningCells(createBoard(line), lastMove)
 
-      getLines(rowStep, colStep).forEach(line => {
-        line.forEach(([row, column]) => {
-          const isVictory = new VictoryService().hasGameEndedInVictory(createBoard(line), { row, column })
-          if (!isVictory) missed.push(`${JSON.stringify(line)} last ${row},${column}`)
+          expect(winningCells).toHaveLength(4)
+          expect(winningCells).toEqual(expect.arrayContaining(line))
         })
       })
-
-      expect(missed.length).toBe(0, missed[0])
     })
 
-    it(`does not count three ${name} pieces as a win`, () => {
-      getLines(rowStep, colStep).forEach(line => {
+    it(`does not count three ${name} pieces as a win`, (): void => {
+      getLines(rowStep, columnStep).forEach((line: Position[]): void => {
         const three = line.slice(0, 3)
-        const [row, column] = three[2]
-        expect(new VictoryService().hasGameEndedInVictory(createBoard(three), { row, column })).toBe(false)
+
+        expect(service.findWinningCells(createBoard(three), three[2])).toEqual([])
       })
     })
   })
 
-  it('reports the four winning cells', () => {
-    const service = new VictoryService()
-    const winningCells = [[0, 0], [1, 1], [2, 2], [3, 3]]
-    let reported: number[][]
-    service.playerWon.subscribe(cells => reported = cells)
+  it('reports the cells of every direction that wins', (): void => {
+    const row = [0, 1, 2, 3].map((column: number): Position => ({ row: 5, column }))
+    const column = [2, 3, 4].map((r: number): Position => ({ row: r, column: 0 }))
 
-    service.hasGameEndedInVictory(createBoard(winningCells), { row: 1, column: 1 })
-
-    expect(reported).toEqual(winningCells)
+    expect(service.findWinningCells(createBoard([...row, ...column]), { row: 5, column: 0 })).toHaveLength(8)
   })
 })

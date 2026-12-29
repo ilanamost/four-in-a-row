@@ -33,15 +33,20 @@ Create a fresh Angular 22 project and move `src/` into it, instead of running `n
 
 ## Steps
 
-- [ ] Create the branch
-- [ ] Record the current behaviour (win, tie, reset, scores, drop animation) and take screenshots at desktop and phone widths
-- [ ] Generate an Angular 22 project and bring over the config, `src/` and assets. Remove `patches/`, `overrides`, the OpenSSL flag, the Karma middleware and `e2e/`
-- [ ] Modernize the code. The app opens the modal from a `setTimeout` and changes plain fields, so that state must become signals
-- [ ] Fix the stricter TypeScript errors, move Sass `@import` to `@use`, and check the layout under Bootstrap 5
-- [ ] Move the `VictoryService` tests to Vitest and add `GameService` tests
-- [ ] Update `deploy.yml` (branch `master`, Node 24, output `dist/four-in-a-row/browser`, base href), the deployment prompt and the README
-- [ ] Build, test, lint, play in the browser, compare screenshots, run `npm audit`
+- [x] Create the branch
+- [x] Record the current behaviour (win, tie, reset, scores, drop animation) and take screenshots at desktop and phone widths
+- [x] Generate an Angular 22 project and bring over the config, `src/` and assets. Remove `patches/`, `overrides`, the OpenSSL flag, the Karma middleware and `e2e/`
+- [x] Modernize the code. The app opens the modal from a `setTimeout` and changes plain fields, so that state must become signals
+- [x] Fix the stricter TypeScript errors, move Sass `@import` to `@use`, and check the layout under Bootstrap 5
+- [x] Move the `VictoryService` tests to Vitest and add `GameService` tests
+- [x] Update `deploy.yml` (branch `master`, Node 24, output `dist/four-in-a-row/browser`, base href), the deployment prompt and the README
+- [x] Add explicit parameter and return types to all functions, enforced by ESLint
+- [x] Build, test, lint, play in the browser, compare screenshots, run `npm audit`
 - [ ] Commit, push and merge (waiting for approval)
+
+## Result
+
+`npm audit` reports 0 vulnerabilities. 15 tests pass. Desktop and phone layouts match the Angular 8 build.
 
 ## Risks
 

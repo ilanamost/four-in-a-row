@@ -1,4 +1,4 @@
-@import '../../../styles/shared';
+@use '../../../styles/shared' as *;
 
 .row {
   margin: unset !important;
@@ -7,18 +7,17 @@
   }
 
   .table {
-    margin: unset;
+    margin: 0 0 1rem;
     table-layout: fixed;
     width: unset;
     border-top: 4px solid $borderColor;
     border-bottom: 4px solid $borderColor;
     box-shadow: 2px -1px 35px 0px $tableBoxShadowColor;
-    margin-top: 3vh;
 
     td {
       border-right: 4px solid $borderColor;
       border-left: 4px solid $borderColor;
-      border-top: unset;
+      border-width: 0 4px;
     }
 
     .table-square {
@@ -100,6 +99,10 @@
           background-color: $blueCheckerColor;
         }
 
+        &.faded {
+          opacity: 0.4;
+        }
+
         &.fall {
           animation-name: fall-animation;
           animation-duration: 500ms;
@@ -117,7 +120,3 @@
     }
   }
 }
-
-
-
-

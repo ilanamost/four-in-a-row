@@ -1,11 +1,6 @@
-import { Move } from './move.model';
+export type PlayerColor = 'red' | 'blue'
 
-export class Player {
-    public color: string;
-    public score: number;
-
-    constructor(score: number, color: string) {
-        this.color = color;
-        this.score = score;
-    }
+export interface Player {
+  color: PlayerColor
+  score: number
 }

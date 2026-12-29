@@ -1,26 +1,21 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { Player } from '../../models/player.model';
+import { Component, input, output } from '@angular/core'
+import { Player } from '../../models/player.model'
 
 @Component({
   selector: 'app-modal',
   templateUrl: './modal.component.html',
-  styleUrls: ['./modal.component.scss']
+  styleUrl: './modal.component.scss'
 })
-export class ModalComponent implements OnInit {
-  @Input() winner: Player;
-  @Output() modalAction: EventEmitter<any> = new EventEmitter<any>();
+export class ModalComponent {
+  readonly winner = input.required<Player | null>()
+  readonly playAgain = output<void>()
+  readonly cancelled = output<void>()
 
-  constructor() { }
-
-  ngOnInit() {
+  onConfirm(): void {
+    this.playAgain.emit()
   }
 
-  resetGame() {
-    this.modalAction.emit('resetGame');
+  onCancel(): void {
+    this.cancelled.emit()
   }
-
-  closeModal() {
-    this.modalAction.emit('closeModal');
-  }
-
 }
