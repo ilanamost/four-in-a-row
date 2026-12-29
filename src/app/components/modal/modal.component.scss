@@ -3,25 +3,11 @@
 .modal-container {
   position: fixed;
   z-index: 10;
-  top: 35%;
-  left: 40%;
-
-  @media (max-width: 790px) {
-    left: 35%;
-  }
-  
-  @media (max-width: 680px) {
-    left: 30%;
-  }
-
-  @media (max-width: 500px) {
-    left: 20%;
-    top: 30%;
-  }
-
-  @media (max-width: 320px) {
-    left: 15%;
-  }
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 90vw;
 
   .modal-content {
     background-color: $modalBackgroundColor;
