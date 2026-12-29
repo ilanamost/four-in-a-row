@@ -15,8 +15,8 @@ Keep the whole diagonal and check every group of 4 cells along it.
 - [x] Add tests in `victory.service.spec.ts` and confirm they fail
 - [x] Fix `victory.service.ts`
 - [x] Run the tests (9 pass), build and play a game in the browser
-- [ ] Commit and merge into local `master` (waiting for approval)
-- [ ] Push (waiting for approval)
+- [x] Commit and merge into local `master`
+- [x] Push
 
 ## Note
 

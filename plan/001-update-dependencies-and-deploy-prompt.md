@@ -15,11 +15,10 @@ Angular stays on 8. Every other dependency moves to the newest version that work
 - [x] Make it run on current Node: OpenSSL flag in npm scripts, `source-map` and `websocket-driver` overrides, Karma middleware
 - [x] Rewrite the deployment prompt for this project
 - [x] Update README
-- [ ] Commit on the branch (waiting for approval)
+- [x] Commit on the branch
 
 ## Not done
 
 - `.github/workflows/deploy.yml` still targets `main`, uploads `dist` and sets no base href
 - The e2e test was not run, and expects a title the app does not show
 - Lint reports style errors in the existing source
-- The branch is not pushed

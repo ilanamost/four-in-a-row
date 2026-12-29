@@ -42,7 +42,7 @@ Create a fresh Angular 22 project and move `src/` into it, instead of running `n
 - [x] Update `deploy.yml` (branch `master`, Node 24, output `dist/four-in-a-row/browser`, base href), the deployment prompt and the README
 - [x] Add explicit parameter and return types to all functions, enforced by ESLint
 - [x] Build, test, lint, play in the browser, compare screenshots, run `npm audit`
-- [ ] Commit, push and merge (waiting for approval)
+- [x] Commit, push and merge
 
 ## Result
 

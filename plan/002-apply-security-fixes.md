@@ -13,7 +13,7 @@ Branch: `chore/security-fixes` (created from `origin/master`)
 - [x] Add `overrides` for vulnerable packages that have a fix in the same major version
 - [x] Verify builds, a game in the browser, the test runner, the dev server and a fresh install
 - [x] Commit and merge into local `master`
-- [ ] Push (waiting for approval)
+- [x] Push
 
 ## Result
 
